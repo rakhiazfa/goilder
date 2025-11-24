@@ -124,7 +124,7 @@ func (w *Worker) Exec(ctx context.Context, cmd string) error {
 	}
 	defer attach.Close()
 
-	w.log.Infof("$ %s", cmd)
+	w.log.Infof("\033[93m$ %s\033[0m", cmd)
 
 	scanner := bufio.NewScanner(attach.Reader)
 	for scanner.Scan() {
